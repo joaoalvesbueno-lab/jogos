@@ -1,0 +1,340 @@
+/* Variáveis de cores - Tema Escuro (padrão espacial) */
+:root {
+  --cor-fundo: #090d1a;
+  --cor-superficie: #131b31;
+  --cor-borda: #27365e;
+  --cor-texto: #f1f5ff;
+  --cor-texto-suave: #a8b7db;
+  --cor-primaria: #38bdf8;
+  --cor-primaria-texto: #06121e;
+  --cor-destaque: #f59e0b;
+  --cor-destaque-texto: #1a1000;
+  --cor-acerto: #16a34a;
+  --cor-erro: #dc2626;
+  --sombra: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+/* Tema Claro */
+[data-theme="light"] {
+  --cor-fundo: #eef4ff;
+  --cor-superficie: #ffffff;
+  --cor-borda: #c5d4f2;
+  --cor-texto: #101828;
+  --cor-texto-suave: #475467;
+  --cor-primaria: #0284c7;
+  --cor-primaria-texto: #ffffff;
+  --cor-destaque: #d97706;
+  --cor-destaque-texto: #ffffff;
+  --cor-acerto: #15803d;
+  --cor-erro: #b91c1c;
+  --sombra: 0 8px 20px rgba(16, 24, 40, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.4;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container-jogo {
+  width: 100%;
+  max-width: 840px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Cabeçalho */
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.titulo-grupo h1 {
+  font-size: 1.35rem;
+  color: var(--cor-primaria);
+}
+
+.subtitulo {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.acoes-topo {
+  display: flex;
+  gap: 8px;
+}
+
+/* Todos os botões respeitam o mínimo de 44px de altura e largura */
+button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+
+.btn-secundario:hover {
+  border-color: var(--cor-primaria);
+}
+
+.btn-principal {
+  background: var(--cor-primaria);
+  color: var(--cor-primaria-texto);
+  font-size: 1.05rem;
+  padding: 12px 24px;
+}
+
+.btn-principal:hover {
+  filter: brightness(1.08);
+}
+
+/* Painel de status */
+.painel-status {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.cartao-status {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.cartao-status .rotulo {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cartao-status strong {
+  font-size: 1.05rem;
+}
+
+/* Banner da missão */
+.banner-missao {
+  background: var(--cor-superficie);
+  border: 2px solid var(--cor-primaria);
+  border-radius: 10px;
+  padding: 8px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.etiqueta-missao {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+#texto-missao {
+  color: var(--cor-destaque);
+  font-size: 1.05rem;
+}
+
+.dica-missao {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+/* Área do Canvas */
+.area-canvas {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--cor-borda);
+  background: #050814;
+  box-shadow: var(--sombra);
+}
+
+#tela-jogo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 420;
+}
+
+/* Feedback rápido de acerto ou erro */
+.aviso-feedback {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  text-align: center;
+  max-width: 92%;
+  z-index: 5;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.aviso-feedback.acerto {
+  background-color: var(--cor-acerto);
+}
+
+.aviso-feedback.erro {
+  background-color: var(--cor-erro);
+}
+
+/* Telas sobrepostas (Início e Fim) */
+.sobreposicao {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 8, 20, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.caixa-modal {
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.caixa-modal h2 {
+  color: var(--cor-primaria);
+  font-size: 1.4rem;
+}
+
+.lista-regras {
+  text-align: left;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: var(--cor-texto-suave);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.placar-final {
+  background: var(--cor-fundo);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Controles inferiores */
+.controles-jogador {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.controles-direcao {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+}
+
+.btn-controle {
+  flex: 1;
+  min-height: 52px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 2px solid var(--cor-borda);
+  font-size: 1rem;
+}
+
+.btn-controle:active,
+.btn-controle.ativo {
+  border-color: var(--cor-primaria);
+  background: var(--cor-primaria);
+  color: var(--cor-primaria-texto);
+}
+
+.btn-dash {
+  flex: 1;
+  min-height: 52px;
+  background: var(--cor-destaque);
+  color: var(--cor-destaque-texto);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+
+.btn-dash:active {
+  transform: scale(0.98);
+}
+
+/* Respeitar preferência de menos animação do sistema */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Ajustes para telas pequenas (celular) */
+@media (max-width: 560px) {
+  .painel-status {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .caixa-modal {
+    padding: 14px;
+    font-size: 0.9rem;
+  }
+}
