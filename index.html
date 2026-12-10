@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Dash — Ordem dos Planetas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container-jogo" id="app">
+    <!-- Cabeçalho com título, tema e tela cheia -->
+    <header class="cabecalho">
+      <div class="titulo-grupo">
+        <h1>Solar Dash</h1>
+        <p class="subtitulo">Ciências • Ordem dos Planetas a partir do Sol</p>
+      </div>
+      <div class="acoes-topo">
+        <button type="button" id="btn-tema" class="btn-secundario" aria-label="Alternar tema claro ou escuro">
+          Tema
+        </button>
+        <button type="button" id="btn-tela-cheia" class="btn-secundario" aria-label="Alternar tela cheia">
+          Tela cheia
+        </button>
+      </div>
+    </header>
+
+    <!-- Painel de informações da partida -->
+    <section class="painel-status" aria-label="Status da partida">
+      <div class="cartao-status">
+        <span class="rotulo">Rodada</span>
+        <strong id="texto-rodada">1 / 8</strong>
+      </div>
+      <div class="cartao-status">
+        <span class="rotulo">Vidas</span>
+        <strong id="texto-vidas">❤️❤️❤️</strong>
+      </div>
+      <div class="cartao-status">
+        <span class="rotulo">Pontos</span>
+        <strong id="texto-pontos">0</strong>
+      </div>
+      <div class="cartao-status">
+        <span class="rotulo">Tempo</span>
+        <strong id="texto-tempo">00:00</strong>
+      </div>
+    </section>
+
+    <!-- Missão atual para orientar o jogador -->
+    <section class="banner-missao" aria-live="polite">
+      <span class="etiqueta-missao">Próximo destino:</span>
+      <strong id="texto-missao">1º planeta a partir do Sol</strong>
+      <span id="dica-missao" class="dica-missao">Desvie dos meteoros e dê dash no planeta certo!</span>
+    </section>
+
+    <!-- Área principal do jogo (Canvas + Telas de início/fim) -->
+    <section class="area-canvas">
+      <canvas id="tela-jogo" width="800" height="420" aria-label="Espaço sideral com nave, meteoros e planetas"></canvas>
+
+      <!-- Mensagem rápida de acerto ou erro durante a fase -->
+      <div id="aviso-feedback" class="aviso-feedback oculto" role="status" aria-live="polite"></div>
+
+      <!-- Tela inicial -->
+      <div id="sobreposicao-inicio" class="sobreposicao">
+        <div class="caixa-modal">
+          <h2>Pronto para decolar?</h2>
+          <p>
+            Pilote sua nave pelo Sistema Solar! Desvie dos asteroides e use o
+            <strong>Dash</strong> para alcançar cada planeta na ordem certa a partir do Sol.
+          </p>
+          <ul class="lista-regras">
+            <li><strong>8 rodadas:</strong> de Mercúrio até Netuno.</li>
+            <li><strong>3 vidas:</strong> cuidado com asteroides e planetas errados.</li>
+            <li><strong>Controles:</strong> Setas / W-S para subir e descer, Espaço ou botão Dash para avançar.</li>
+          </ul>
+          <button type="button" id="btn-iniciar" class="btn-principal">Iniciar Viagem</button>
+        </div>
+      </div>
+
+      <!-- Tela final (Vitória ou Fim de jogo) -->
+      <div id="sobreposicao-fim" class="sobreposicao oculto">
+        <div class="caixa-modal">
+          <h2 id="titulo-fim">Missão Concluída!</h2>
+          <p id="resumo-fim">Você percorreu todo o Sistema Solar!</p>
+          <div class="placar-final">
+            <p><strong>Pontuação:</strong> <span id="final-pontos">0</span></p>
+            <p><strong>Planetas alcançados:</strong> <span id="final-rodadas">0 / 8</span></p>
+            <p><strong>Tempo total:</strong> <span id="final-tempo">00:00</span></p>
+          </div>
+          <button type="button" id="btn-reiniciar" class="btn-principal">Jogar Novamente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controles táteis e de teclado (todos com pelo menos 44px) -->
+    <section class="controles-jogador" aria-label="Controles da nave">
+      <div class="controles-direcao">
+        <button type="button" id="btn-cima" class="btn-controle" aria-label="Mover nave para cima">
+          ▲ Subir
+        </button>
+        <button type="button" id="btn-baixo" class="btn-controle" aria-label="Mover nave para baixo">
+          ▼ Descer
+        </button>
+      </div>
+      <button type="button" id="btn-dash" class="btn-dash" aria-label="Ativar impulso Dash">
+        ⚡ DASH!
+      </button>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
