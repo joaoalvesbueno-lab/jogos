@@ -1,0 +1,27 @@
+{
+  "slug": "solar-dash",
+  "title": "Solar Dash",
+  "author": "João Alves",
+  "authorClass": "9º B",
+  "discipline": "Ciências",
+  "grades": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano"
+  ],
+  "tags": [
+    "ciencias",
+    "sistema-solar",
+    "planetas",
+    "dash",
+    "ensino-fundamental-2"
+  ],
+  "description": "Jogo de dash espacial onde o jogador pilota uma nave, desvia de asteroides e alcança cada planeta na ordem correta a partir do Sol.",
+  "instructions": "Use as setas para cima e para baixo (ou W e S, ou os botões na tela) para desviar de asteroides e aperte Espaço ou o botão DASH para avançar até o planeta correto na ordem a partir do Sol em 8 rodadas com 3 vidas.",
+  "duration": "2 a 4 minutos",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "createdAt": "2026-12-10"
+}
